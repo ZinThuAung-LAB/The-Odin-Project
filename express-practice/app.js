@@ -2,10 +2,30 @@ const express = require("express");
 const bookRouter = require("./routes/bookRouter.js");
 const authorRouter = require("./routes/authorRouter.js");
 const CustomNotFoundError = require("./errors/CustomNotFoundError.js");
+const path = require("node:path");
 
 const app = express();
-app.get("/", (req, res) => res.send("Hello World"));
 
+const assetsPath = path.join(__dirname, "public");
+
+const links = [
+  { href: "/", text: "Home" },
+  { href: "/about", text: "About" },
+];
+const users = ["Rose", "Cake", "Biff"];
+
+app.get("/", (req, res) => {
+  res.render("index", { links: links, users: users });
+});
+
+app.get("/about", (req, res) => {
+  res.render("about", { links: links });
+});
+
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
+
+app.use(express.static(assetsPath));
 app.use("/books", bookRouter);
 app.use("/authors", authorRouter);
 

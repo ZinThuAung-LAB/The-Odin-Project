@@ -1,6 +1,9 @@
 const { Router } = require("express");
-const { getAuthorById } = require("../controllers/authorController");
+const authorController = require("../controllers/authorController");
 
 const authorRouter = Router();
 
-authorRouter.get("/:authorId", getAuthorById);
+authorRouter.get("/", authorController.getAuthors);
+authorRouter.get("/:authorId", authorController.getAuthorById);
+
+module.exports = authorRouter;

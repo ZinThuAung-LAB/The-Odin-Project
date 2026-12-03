@@ -1,11 +1,16 @@
 const express = require("express");
-const app = express();
+const bookRouter = require("./routes/bookRouter.js");
+const authorRouter = require("./routes/authorRouter.js");
+const CustomNotFoundError = require("./errors/CustomNotFoundError.js");
 
+const app = express();
 app.get("/", (req, res) => res.send("Hello World"));
 
+app.use("/books", bookRouter);
+app.use("/authors", authorRouter);
+
 app.use((req, res, next) => {
-  throw new Error("OH NO!");
-  // or next(new Error("OH NO!"));
+  next(new CustomNotFoundError("Page Not Found"));
 });
 
 app.use((err, req, res, next) => {

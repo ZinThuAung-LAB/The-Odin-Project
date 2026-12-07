@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+  </head>
+  <body>
+    <h1><%= title %></h1>
+
+    <form action="/search" method="GET">
+      <label for="name">Name: </label>
+      <input
+        type="text"
+        name="name"
+        id="name"
+        value="<%= locals.nameQuery || '' %>"
+        placeholder="Search by name"
+      />
+
+      <label for="email">Email: </label>
+      <input
+        type="text"
+        name="email"
+        id="email"
+        value="<%= locals.emailQuery || '' %>"
+        placeholder="Search by email"
+      />
+
+      <button type="submit">Search</button>
+    </form>
+
+    <h2>Results</h2>
+    <ul>
+      <% if (locals.users && users.length > 0) { %>
+        <% users.forEach((user) => { %>
+          <li>
+            <strong>ID:</strong> <%= user.id %> |
+            <strong>Name:</strong> <%= user.firstName %> <%= user.lastName %> |
+            <strong>Email:</strong> <%= user.email %>
+            <% if (user.age) { %>
+              | <strong>Age:</strong> <%= user.age %>
+            <% } %>
+            <% if (user.bio) { %>
+              <p><strong>Bio:</strong> <%= user.bio %></p>
+            <% } %>
+          </li>
+        <% }); %>
+      <% } else { %>
+        <li>No matching users found.</li>
+      <% } %>
+    </ul>
+
+    <a href="/">Back to Home</a>
+    <a href="/create">Create a user</a>
+  </body>
+</html>

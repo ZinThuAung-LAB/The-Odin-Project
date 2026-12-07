@@ -1,4 +1,5 @@
 const { Router } = require("express");
+const CustomNotFoundEror = require("../errors/CustomNotFoundError");
 
 const indexRouter = Router();
 
@@ -37,7 +38,7 @@ indexRouter.get("/messages/:id", (req, res) => {
   const id = Number(req.params.id);
   const message = messages[id];
   if (!message) {
-    return res.status(404).send("Message Not Found");
+    return next(new CustomNotFoundError("Message Not Found"));
   }
   res.render("message", { title: "Message Detail", message, id });
 });

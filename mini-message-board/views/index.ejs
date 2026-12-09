@@ -11,11 +11,11 @@
         <a href="/new">New Message</a>
 
         <ul>
-            <% messages.forEach((message, index) => { %>
+            <% messages.forEach((message) => { %>
                 <li>
-                   <strong> <%= message.user %></strong> <%= message.text %>
+                   <strong> <%= message.username %></strong> <%= message.text %>
                     <small><%= message.added.toLocaleString() %></small>
-                    <a href="/messages/<%= index %>">Open</a>
+                    <a href="/messages/<%= message.id %>">Open</a>
                 </li>
             <% }) %>
         </ul>

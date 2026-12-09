@@ -1,20 +1,46 @@
+<!-- views/form.ejs -->
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title><%= title %></title>
-    <link rel="stylesheet" href="/styles.css">
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <a href="/">Back to Messages</a>
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <h1><%= title %></h1>
+  <a href="/">Back to Messages</a>
 
-    <form method="POST" action="/new">
-      <label for="authorName">Author Name</label>
-      <input type="text" id="authorName" name="authorName" required />
-      <label for="messageText">Messages</label>
-      <input type="text" id="messageText" name="messageText" required />
-      <button type="submit">Submit</button>
-    </form>
-  </body>
+  <% if (locals.errors && errors.length > 0) { %>
+    <ul>
+      <% errors.forEach((err) => { %>
+        <li><%= err.msg %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <form method="POST" action="/new">
+    <div>
+      <label for="messageUser">Author Name:</label>
+      <input
+        type="text"
+        id="messageUser"
+        name="messageUser"
+        value="<%= (locals.formData && formData.messageUser) || '' %>"
+        maxlength="50"
+        required
+      >
+    </div>
+    <div>
+      <label for="messageText">Message:</label>
+      <input
+        type="text"
+        id="messageText"
+        name="messageText"
+        value="<%= (locals.formData && formData.messageText) || '' %>"
+        maxlength="300"
+        required
+      >
+    </div>
+    <button type="submit">Submit</button>
+  </form>
+</body>
 </html>

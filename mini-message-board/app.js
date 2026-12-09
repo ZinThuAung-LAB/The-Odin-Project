@@ -1,7 +1,9 @@
+// app.js
+require("dotenv").config();
 const express = require("express");
 const path = require("node:path");
-const indexRouter = require("./routes/indexRouter");
 const assetsPath = path.join(__dirname, "public");
+const indexRouter = require("./routes/indexRouter");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -13,6 +15,10 @@ app.use(express.static(assetsPath));
 app.use(express.urlencoded({ extended: true }));
 app.use("/", indexRouter);
 
+app.use((req, res, next) => {
+  next(new CustomNotFoundError("Page Not Found"));
+});
+
 app.use((err, req, res, next) => {
   console.error(err);
   res
@@ -20,6 +26,6 @@ app.use((err, req, res, next) => {
     .send(err.message || "Internal Server Error");
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Mini Message Board running on http://localhost:${PORT}`);
 });

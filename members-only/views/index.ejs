@@ -1,25 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Members Only</title>
-    <link rel="stylesheet" href="/css/style.css" />
-  </head>
-  <body>
-    <header>
-      <h1>Members Only</h1>
-      <p>A private space for members to share their thoughts.</p>
-    </header>
+<%- include("partials/header") %>
 
-    <main>
-      <h2>Welcome to the Club</h2>
-      <p>Join our community and share your messages.</p>
+<section class="welcome-section">
+  <h1>Welcome to the Club</h1>
 
-      <div class="auth-links">
-        <a href="/auth/login">Log In</a>
-        <a href="/auth/signup">Sign Up</a>
-      </div>
-    </main>
-  </body>
-</html>
+  <p>
+    A private space for members to share their thoughts and connect with one
+    another.
+  </p>
+</section>
+
+<%- include("partials/footer") %>

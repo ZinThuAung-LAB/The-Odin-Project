@@ -1,6 +1,11 @@
 require("dotenv").config();
-
+const session = require("express-session");
+const connectPgSimple = require("connect-pg-simple");
+const pool = require("./db/pool");
 const express = require("express");
+const indexRouter = require("./routes/indexRouter");
+const authRouter = require("./routes/authRouter");
+const passport = require("passport");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -9,13 +14,42 @@ const PORT = process.env.PORT || 3000;
 app.set("view engine", "ejs");
 
 // Middleware
+
+// Body parser
 app.use(express.urlencoded({ extended: true }));
+
+// Static files
 app.use(express.static("public"));
 
-// Temporary test route
-app.get("/", (req, res) => {
-  res.render("index");
-});
+// Session
+const PgSessionStore = connectPgSimple(session);
+
+app.use(
+  session({
+    store: new PgSessionStore({
+      pool: pool,
+      tableName: "session",
+      createTableIfMissing: true,
+    }),
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      maxAge: 1000 * 60 * 60 * 24,
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+    },
+  }),
+);
+
+// Passport
+app.use(passport.initialize());
+app.use(passport.session());
+
+// route
+app.use("/", indexRouter);
+app.use("/auth", authRouter);
 
 // Start server
 app.listen(PORT, () => {

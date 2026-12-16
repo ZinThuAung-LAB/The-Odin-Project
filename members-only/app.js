@@ -6,6 +6,8 @@ const express = require("express");
 const indexRouter = require("./routes/indexRouter");
 const authRouter = require("./routes/authRouter");
 const passport = require("passport");
+const membershipRouter = require("./routes/membershipRouter");
+const messageRouter = require("./routes/messageRouter");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -55,6 +57,8 @@ app.use((req, res, next) => {
 // route
 app.use("/", indexRouter);
 app.use("/auth", authRouter);
+app.use("/membership", membershipRouter);
+app.use("/messages", messageRouter);
 
 // Start server
 app.listen(PORT, () => {

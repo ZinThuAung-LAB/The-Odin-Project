@@ -58,8 +58,22 @@ async function findUserById(id) {
   return rows[0] || null;
 }
 
+async function updateMembershipStatus(userId) {
+  const query = `
+      UPDATE users
+      SET is_member = TRUE
+      WHERE id = $1
+      RETURNING id, is_member
+    `;
+
+  const { rows } = await pool.query(query, [userId]);
+
+  return rows[0] || null;
+}
+
 module.exports = {
   createUser,
   findUserByUsername,
   findUserById,
+  updateMembershipStatus,
 };

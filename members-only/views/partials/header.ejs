@@ -13,8 +13,18 @@
 
         <nav>
           <a href="/">Home</a>
+
           <% if (currentUser) { %>
             <span>Welcome, <%= currentUser.username %></span>
+
+            <a href="/messages/new">Create Message</a>
+
+            <% if (currentUser.is_member) { %>
+              <span class="membership-status">Club Member</span>
+            <% } else { %>
+              <a href="/membership/join">Join the Club</a>
+            <% } %>
+
             <form action="/auth/logout" method="POST">
               <button type="submit" class="logout-btn">Log Out</button>
             </form>

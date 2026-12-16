@@ -1,6 +1,7 @@
 const bcrypt = require("bcryptjs");
 const { validationResult } = require("express-validator");
 const userModel = require("../models/userModel");
+const passport = require("../middleware/passportConfig");
 
 function getSignupPage(req, res) {
   res.render("auth/signup", {
@@ -50,7 +51,50 @@ async function postSignup(req, res, next) {
   }
 }
 
+function getLoginPage(req, res) {
+  res.render("auth/login", {
+    errors: [],
+    username: "",
+  });
+}
+
+function postLogin(req, res, next) {
+  passport.authenticate("local", (error, user, info) => {
+    if (error) {
+      return next(error);
+    }
+
+    if (!user) {
+      return res.status(401).render("auth/login", {
+        errors: [info.message],
+        username: req.body.username,
+      });
+    }
+
+    req.logIn(user, (error) => {
+      if (error) {
+        return next(error);
+      }
+
+      return res.redirect("/");
+    });
+  })(req, res, next);
+}
+
+function postLogout(req, res, next) {
+  req.logout((error) => {
+    if (error) {
+      return next(error);
+    }
+
+    res.redirect("/");
+  });
+}
+
 module.exports = {
   getSignupPage,
   postSignup,
+  getLoginPage,
+  postLogin,
+  postLogout,
 };

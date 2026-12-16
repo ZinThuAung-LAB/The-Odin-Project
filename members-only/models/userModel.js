@@ -49,6 +49,8 @@ async function findUserById(id) {
     is_member,
     is_admin,
     created_at
+  FROM users
+  WHERE id = $1
   `;
 
   const { rows } = await pool.query(query, [id]);

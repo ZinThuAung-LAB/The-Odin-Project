@@ -47,6 +47,11 @@ app.use(
 app.use(passport.initialize());
 app.use(passport.session());
 
+app.use((req, res, next) => {
+  res.locals.currentUser = req.user;
+  next();
+});
+
 // route
 app.use("/", indexRouter);
 app.use("/auth", authRouter);

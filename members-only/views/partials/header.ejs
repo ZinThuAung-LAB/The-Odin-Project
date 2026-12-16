@@ -13,8 +13,15 @@
 
         <nav>
           <a href="/">Home</a>
-          <a href="/auth/login">Log In</a>
-          <a href="/auth/signup">Sign Up</a>
+          <% if (currentUser) { %>
+            <span>Welcome, <%= currentUser.username %></span>
+            <form action="/auth/logout" method="POST">
+              <button type="submit" class="logout-btn">Log Out</button>
+            </form>
+          <% } else { %>
+            <a href="/auth/login">Log In</a>
+            <a href="/auth/signup">Sign Up</a>
+          <% } %>
         </nav>
       </div>
     </header>

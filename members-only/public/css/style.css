@@ -225,3 +225,16 @@ main {
     font-size: 24px;
   }
 }
+
+.logout-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  color: #60a5fa;
+}

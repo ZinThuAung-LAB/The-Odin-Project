@@ -1,5 +1,6 @@
 import express from "express";
 import { v4 as uuidv4 } from "uuid";
+import models from "./models/index.js";
 
 const app = express();
 const PORT = 3000;
@@ -14,38 +15,31 @@ app.use((req, res, next) => {
 });
 
 app.use((req, res, next) => {
-  req.me = users[1];
+  req.context = {
+    models,
+    me: models.users[1],
+  };
   next();
 });
 
-let users = {
-  1: { id: "1", username: "Robin Wieruch" },
-  2: { id: "2", username: "Dave Davids" },
-};
-
-let messages = {
-  1: { id: "1", text: "Hello World", userId: "1" },
-  2: { id: "2", text: "By World", userId: "2" },
-};
-
 // GET users
 app.get("/users", (req, res) => {
-  return res.send(Object.values(users));
+  return res.send(Object.values(req.context.models.users));
 });
 
 // GET single user
 app.get("/users/:userId", (req, res) => {
-  return res.send(users[req.params.userId]);
+  return res.send(req.context.models.users[req.params.userId]);
 });
 
 // GET messages
 app.get("/messages", (req, res) => {
-  return res.send(Object.values(messages));
+  return res.send(Object.values(req.context.models.messages));
 });
 
 // GET single message
 app.get("/messages/:messageId", (req, res) => {
-  return res.send(messages[req.params.messageId]);
+  return res.send(req.context.models.messages[req.params.messageId]);
 });
 
 // POST message
@@ -55,44 +49,50 @@ app.post("/messages", (req, res) => {
   const message = {
     id,
     text: req.body.text,
-    userId: req.me.id,
+    userId: req.context.me.id,
   };
 
-  messages[id] = message;
+  req.context.models.messages[id] = message;
 
   return res.send(message);
 });
 
 app.delete("/messages/:messageId", (req, res) => {
-  const { [req.params.messageId]: message, ...otherMessages } = messages;
+  const { messageId } = req.params;
+  const messages = req.context.models.messages;
+  const message = messages[messageId];
 
-  messages = otherMessages;
+  if (!message) {
+    return res.status(404).send("Message not found.");
+  }
+
+  delete messages[messageId];
 
   return res.send(message);
 });
 
 app.put("/messages/:messageId", (req, res) => {
-  const {messageId} = req.params;
-  const message = messages[messageId];
-  
-  if(!message) {
+  const { messageId } = req.params;
+  const message = req.context.models.messages[messageId];
+
+  if (!message) {
     return res.status(404).send("Message not found.");
   }
 
-  if (message.userId !== req.me.id) {
+  if (message.userId !== req.context.me.id) {
     return res.status(403).send("Permission denied");
   }
 
-  messages[messageId] = {
+  req.context.models.messages[messageId] = {
     ...message,
     text: req.body.text,
   };
 
-  return res.send(messages[messageId]);
+  return res.send(req.context.models.messages[messageId]);
 });
 
 app.get("/session", (req, res) => {
-  return res.send(users[req.me.id]);
+  return res.send(req.context.me);
 });
 
 app.listen(PORT, () => {

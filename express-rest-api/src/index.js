@@ -23,6 +23,10 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get("/", (req, res) => {
+  return res.send("Welcome to the Express REST API!");
+});
+
 app.use("/session", routes.session);
 app.use("/users", routes.user);
 app.use("/messages", routes.message);
